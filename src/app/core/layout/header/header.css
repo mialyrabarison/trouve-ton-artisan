@@ -1,0 +1,146 @@
+/* =========================================================
+   HEADER – Trouve ton artisan
+   Palette officielle respectée
+   ========================================================= */
+
+/* Barre principale */
+header {
+  background-color: #f1f8fc;          /* fond clair */
+  border-bottom: 3px solid #0074c7;   /* bleu palette */
+}
+
+/* Navbar */
+.navbar {
+  min-height: 96px;                   /* header bien visible */
+  padding: 0.75rem 2.5rem;            /* respiration horizontale */
+}
+
+/* ================= LOGO ================= */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #00497c !important;          /* bleu foncé */
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.3px;
+}
+
+.site-logo {
+  height: 66px;                       /* logo bien visible */
+  width: auto;
+  display: block;
+}
+
+/* ================= MENU ================= */
+
+.navbar-nav {
+  gap: 1.2rem;                        /* espace entre menus */
+}
+
+.nav-link {
+  font-size: 1.1rem;                  /* 🔥 PLUS VISIBLE */
+  font-weight: 700;
+  color: #00497c;
+  padding: 0.75rem 1.2rem;
+  border-radius: 12px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.nav-link:hover,
+.nav-link:focus {
+  color: #0074c7;
+  background-color: rgba(0, 116, 199, 0.15);
+}
+
+/* Menu actif */
+.nav-link.active {
+  color: #00497c;
+  background-color: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Barre verte sous le menu actif */
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 6px;
+  width: 28px;
+  height: 4px;
+  background-color: #82b864;         /* accent vert */
+  border-radius: 2px;
+}
+
+/* ================= RECHERCHE ================= */
+
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header-search .form-control {
+  min-width: 260px;
+  height: 46px;
+  font-size: 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 64, 80, 0.3);
+}
+
+.header-search .form-control::placeholder {
+  color: rgba(56, 64, 80, 0.7);
+}
+
+.header-search .form-control:focus {
+  border-color: #0074c7;
+  box-shadow: 0 0 0 0.2rem rgba(0, 116, 199, 0.15);
+}
+
+/* Bouton rechercher */
+.header-search .btn {
+  height: 46px;
+  padding: 0 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 14px;
+  background-color: #0074c7;
+  border-color: #0074c7;
+}
+
+.header-search .btn:hover,
+.header-search .btn:focus {
+  background-color: #00497c;
+  border-color: #00497c;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 991px) {
+  .navbar {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .navbar-nav {
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  .nav-link {
+    font-size: 1rem;
+    padding: 0.65rem 1rem;
+  }
+
+  .header-search {
+    margin-top: 0.75rem;
+    width: 100%;
+  }
+
+  .header-search .form-control {
+    min-width: 100%;
+  }
+}
