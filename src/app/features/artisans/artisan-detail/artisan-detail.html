@@ -1,0 +1,175 @@
+<!-- BOOTSTRAP : section + espacements (py-4, mb-3, etc.) -->
+<!-- ANGULAR : *ngIf + template notFound -->
+<section class="py-4" *ngIf="artisan; else notFound">
+
+  <!-- BOOTSTRAP : bouton lien -->
+  <!-- ANGULAR : routerLink -->
+  <a
+    routerLink="/artisans"
+    class="btn btn-link px-0 mb-3"
+    aria-label="Retour à la liste des artisans"
+  >
+    ← Retour à la liste
+  </a>
+
+  <!-- BOOTSTRAP : display-6 -->
+  <h1 class="display-6 mb-1">{{ artisan.name }}</h1>
+
+  <!-- BOOTSTRAP : flex / gap / text-muted -->
+  <div class="d-flex align-items-center gap-2 mb-2" aria-label="Note de l'artisan">
+    <span class="fs-5" aria-hidden="true">{{ stars(artisan.note) }}</span>
+    <span class="text-muted">
+      ({{ artisan.note }} / 5 · {{ artisan.avisCount }} avis)
+    </span>
+  </div>
+
+  <!-- BOOTSTRAP : marges -->
+  <p class="mb-1"><strong>Spécialité :</strong> {{ artisan.metier }}</p>
+  <p class="mb-3"><strong>Localisation :</strong> {{ artisan.ville }}</p>
+
+  <!-- ANGULAR : *ngIf sur le site web -->
+  <!-- BOOTSTRAP : mb-4 -->
+  <p *ngIf="artisan.website" class="mb-4">
+    <strong>Site web :</strong>
+    <!-- HTML : target _blank + rel noopener OK -->
+    <a
+      [href]="artisan.website"
+      target="_blank"
+      rel="noopener"
+      aria-label="Ouvrir le site web de l'artisan dans un nouvel onglet"
+    >
+      {{ artisan.website }}
+    </a>
+  </p>
+
+  <!-- BOOTSTRAP : card -->
+  <div class="card bg-light border-0 mb-4">
+    <div class="card-body">
+      <h2 class="h5 mb-2">À propos</h2>
+      <p class="mb-0">{{ artisan.about }}</p>
+    </div>
+  </div>
+
+  <!-- BOOTSTRAP : card / shadow -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Contacter l’artisan</h2>
+
+      <!-- ✅ CONFORME ÉNONCÉ : envoi à la SOUMISSION -->
+      <!-- ANGULAR : (ngSubmit) + ngModel -->
+      <!-- BOOTSTRAP : form-control / mb-3 -->
+      <!-- ✅ IMPORTANT : on passe contactForm à sendEmail -->
+      <form (ngSubmit)="sendEmail(contactForm)" #contactForm="ngForm" novalidate>
+
+        <!-- NOM -->
+        <div class="mb-3">
+          <label class="form-label" for="contactName">Nom</label>
+
+          <input
+            id="contactName"
+            type="text"
+            class="form-control"
+            [(ngModel)]="contactName"
+            name="contactName"
+            required
+            minlength="2"
+            maxlength="60"
+            autocomplete="name"
+            #nameModel="ngModel"
+            [class.is-invalid]="nameModel.invalid && (nameModel.touched || contactForm.submitted)"
+          />
+
+          <div
+            class="invalid-feedback"
+            *ngIf="nameModel.invalid && (nameModel.touched || contactForm.submitted)"
+          >
+            <span *ngIf="nameModel.errors?.['required']">Le nom est obligatoire.</span>
+            <span *ngIf="nameModel.errors?.['minlength']">Minimum 2 caractères.</span>
+            <span *ngIf="nameModel.errors?.['maxlength']">Maximum 60 caractères.</span>
+          </div>
+        </div>
+
+        <!-- OBJET -->
+        <div class="mb-3">
+          <label class="form-label" for="contactSubject">Objet</label>
+
+          <input
+            id="contactSubject"
+            type="text"
+            class="form-control"
+            [(ngModel)]="contactSubject"
+            name="contactSubject"
+            required
+            minlength="3"
+            maxlength="80"
+            autocomplete="off"
+            #subjectModel="ngModel"
+            [class.is-invalid]="subjectModel.invalid && (subjectModel.touched || contactForm.submitted)"
+          />
+
+          <div
+            class="invalid-feedback"
+            *ngIf="subjectModel.invalid && (subjectModel.touched || contactForm.submitted)"
+          >
+            <span *ngIf="subjectModel.errors?.['required']">L’objet est obligatoire.</span>
+            <span *ngIf="subjectModel.errors?.['minlength']">Minimum 3 caractères.</span>
+            <span *ngIf="subjectModel.errors?.['maxlength']">Maximum 80 caractères.</span>
+          </div>
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="mb-3">
+          <label class="form-label" for="contactMessage">Message</label>
+
+          <textarea
+            id="contactMessage"
+            class="form-control"
+            rows="4"
+            [(ngModel)]="contactMessage"
+            name="contactMessage"
+            required
+            minlength="10"
+            maxlength="1000"
+            #messageModel="ngModel"
+            [class.is-invalid]="messageModel.invalid && (messageModel.touched || contactForm.submitted)"
+          ></textarea>
+
+          <div
+            class="invalid-feedback"
+            *ngIf="messageModel.invalid && (messageModel.touched || contactForm.submitted)"
+          >
+            <span *ngIf="messageModel.errors?.['required']">Le message est obligatoire.</span>
+            <span *ngIf="messageModel.errors?.['minlength']">Minimum 10 caractères.</span>
+            <span *ngIf="messageModel.errors?.['maxlength']">Maximum 1000 caractères.</span>
+          </div>
+
+          <!-- ✅ correction : pas besoin de ?. ici, contactMessage est une string -->
+          <div class="form-text">
+            {{ contactMessage.length }}/1000
+          </div>
+        </div>
+
+        <!-- ✅ Soumission -->
+        <button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid">
+          Envoyer le message
+        </button>
+
+        <p class="small text-muted mt-2 mb-0">
+          Une réponse vous sera apportée sous 48h.
+        </p>
+      </form>
+    </div>
+  </div>
+
+</section>
+
+<!-- ANGULAR : template alternatif -->
+<ng-template #notFound>
+  <div class="alert alert-warning mt-4">
+    Artisan introuvable.
+  </div>
+
+  <a routerLink="/" class="btn btn-outline-secondary">
+    Retour accueil
+  </a>
+</ng-template>

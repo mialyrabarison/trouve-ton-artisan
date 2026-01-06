@@ -1,0 +1,47 @@
+<section class="py-4">
+  <h1 class="h4 mb-3">
+    <ng-container *ngIf="categorieSlug; else searchTitle">
+      Artisans – {{ categorieSlug | titlecase }}
+    </ng-container>
+
+    <ng-template #searchTitle> Résultats de recherche </ng-template>
+  </h1>
+  <p class="small text-muted mb-3" *ngIf="searchTerm && !categorieSlug">
+  Recherche : <strong>{{ searchTerm }}</strong>
+</p>
+
+
+  <p class="small text-muted mb-3">
+    La recherche prend en compte le nom, le métier et la ville des artisans.
+  </p>
+
+  <div class="row g-3">
+    <div class="col-md-6 col-lg-4" *ngFor="let artisan of filteredArtisans">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <p class="fw-bold mb-1">{{ artisan.name }}</p>
+          <p class="mb-1">{{ artisan.metier }}</p>
+          <p class="small text-muted mb-2">{{ artisan.ville }}</p>
+
+          <p class="small mb-1">⭐ {{ artisan.note }} / 5 · {{ artisan.avisCount }} avis</p>
+
+          <span class="badge bg-light text-secondary border">
+            {{ artisan.categorie | titlecase }}
+          </span>
+        </div>
+
+        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+          <a class="btn btn-primary w-100" [routerLink]="['/artisan', artisan.id]">
+            Voir le profil
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12" *ngIf="filteredArtisans.length === 0">
+      <div class="alert alert-info">
+        Aucun artisan ne correspond à votre recherche pour le moment.
+      </div>
+    </div>
+  </div>
+</section>

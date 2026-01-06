@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Julie Martin",
+    "metier": "Plombier chauffagiste",
+    "ville": "Lyon (69)",
+    "note": 4.8,
+    "avisCount": 32,
+    "categorie": "batiment",
+    "about": "Spécialisée en dépannage rapide et installations sanitaires. Intervention sous 24h sur Lyon et alentours.",
+    "email": "julie.martin@pro-artisans.fr",
+    "website": "https://www.juliemartin-plomberie.fr"
+  },
+  {
+    "id": 2,
+    "name": "Artisans du Bois",
+    "metier": "Menuisier sur mesure",
+    "ville": "Villeurbanne (69)",
+    "note": 4.6,
+    "avisCount": 18,
+    "categorie": "fabrication",
+    "about": "Atelier de menuiserie spécialisé dans l’agencement intérieur et la fabrication de meubles sur mesure.",
+    "email": "contact@artisansdubois.fr",
+    "website": "https://artisansdubois.fr"
+  },
+  {
+    "id": 3,
+    "name": "Saveurs & Traiteur",
+    "metier": "Traiteur évènementiel",
+    "ville": "Bron (69)",
+    "note": 4.9,
+    "avisCount": 24,
+    "categorie": "alimentation",
+    "about": "Cuisine maison, produits frais, prestations pour événements privés et professionnels.",
+    "email": "contact@saveurs-traiteur.fr",
+    "website": "https://saveurs-traiteur.fr"
+  },
+  {
+    "id": 4,
+    "name": "Services Plus",
+    "metier": "Conciergerie et services à domicile",
+    "ville": "Lyon (3e)",
+    "note": 4.3,
+    "avisCount": 12,
+    "categorie": "services",
+    "about": "Conciergerie : ménage, petits travaux, assistance quotidienne. Intervention rapide sur Lyon.",
+    "email": "bonjour@servicesplus-lyon.fr",
+    "website": ""
+  }
+]

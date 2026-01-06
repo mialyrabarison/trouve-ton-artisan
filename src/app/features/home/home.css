@@ -1,0 +1,311 @@
+/* =========================================================
+   HOME – Palette officielle
+   #f1f8fc | #0074c7 | #00497c | #384050 | #cd2c2e | #82b864
+   Accents rouge/vert = parcimonie
+   ========================================================= */
+
+.home {
+  background-color: #f1f8fc;
+  color: #384050;
+}
+
+/* TITRES */
+.home-title {
+  color: #00497c;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  line-height: 1.15;
+}
+
+.home-subtitle {
+  color: rgba(56, 64, 80, 0.92);
+  max-width: 60ch;
+}
+
+.home-section-title {
+  color: #00497c;
+  font-weight: 900;
+}
+
+/* Séparateurs */
+.home-section-sep {
+  border-top: 1px solid rgba(56, 64, 80, 0.18);
+  margin: 2rem 0;
+}
+
+/* Textes secondaires */
+.home-muted,
+.home-search-note {
+  color: rgba(56, 64, 80, 0.75);
+  font-size: 0.88rem;
+}
+
+/* ================= CARD RECHERCHE ================= */
+.home-search-card {
+  background: #ffffff;
+  border: 1px solid rgba(56, 64, 80, 0.12);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+  border-left: 6px solid #0074c7; /* accent bleu (pas vert/rouge) */
+}
+
+.home-search-card .form-label {
+  color: #384050;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.home-search-card .form-control,
+.home-search-card .form-select {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 64, 80, 0.22);
+}
+
+.home-search-card .form-control:focus,
+.home-search-card .form-select:focus {
+  border-color: #0074c7;
+  box-shadow: 0 0 0 0.2rem rgba(0, 116, 199, 0.15);
+}
+
+/* Boutons (on “re-skin” Bootstrap via .btn-primary) */
+.btn-primary {
+  background-color: #0074c7;
+  border-color: #0074c7;
+  font-weight: 900;
+  border-radius: 12px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #00497c;
+  border-color: #00497c;
+}
+
+/* ================= Encadré droite ================= */
+.home-illustration {
+  background: #f1f8fc;
+  border: 1px solid rgba(0, 73, 124, 0.18);
+  border-radius: 14px;
+  padding: 1.1rem;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.05);
+}
+
+.home-illustration-title {
+  color: #00497c;
+  font-weight: 900;
+}
+
+.home-illustration-title {
+  position: relative;
+  text-align: center;      /* 🔑 centre le titre */
+  color: #00497c;
+  font-weight: 900;
+}
+
+.home-illustration-title::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 3px;
+  margin: 6px auto 0;      /* 🔑 centrage PARFAIT */
+  background-color: #82b864; /* accent vert */
+  border-radius: 2px;
+}
+
+.home-illustration ol {
+  margin: 0.5rem 0 0 1.1rem;
+  color: rgba(56, 64, 80, 0.92);
+  font-size: 0.92rem;
+}
+
+.home-illustration li {
+  margin-bottom: 0.25rem;
+}
+
+/* ================= Categories ================= */
+.category-card {
+  display: block;
+  background: #ffffff;
+  border: 1px solid rgba(56, 64, 80, 0.12);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 116, 199, 0.35);
+}
+
+.category-label {
+  font-weight: 900;
+  color: #384050;
+  margin-bottom: 0.25rem;
+}
+
+.category-desc {
+  color: rgba(56, 64, 80, 0.72);
+  font-size: 0.88rem;
+}
+
+/* ================= Artisans ================= */
+.artisan-card {
+  background: #ffffff;
+  border: 1px solid rgba(56, 64, 80, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.artisan-name {
+  color: #00497c;
+  font-weight: 900;
+}
+
+.artisan-meta {
+  color: rgba(56, 64, 80, 0.9);
+  font-size: 0.92rem;
+}
+
+.artisan-meta.muted {
+  color: rgba(56, 64, 80, 0.75);
+}
+
+/* Badge catégorie */
+.badge {
+  background-color: rgba(0, 73, 124, 0.10);
+  color: #00497c;
+  border: 1px solid rgba(0, 73, 124, 0.18);
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+}
+
+/* Lien "Voir tous les artisans" */
+.home-link {
+  color: #0074c7;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-link:hover {
+  color: #00497c;
+  text-decoration: underline;
+}
+
+/* Alerte (accent rouge très rare) */
+.home-alert {
+  background: #ffffff;
+  border: 1px solid rgba(56, 64, 80, 0.12);
+  border-left: 6px solid #cd2c2e; /* accent rouge parcimonieux */
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  color: #384050;
+}
+/* Espace respirant pour le lien "Voir tous les artisans" */
+.home-link {
+  margin-right: 1rem;   /* 🔑 l’éloigne du bord */
+}
+
+
+
+/* =========================
+   FIX TABLETTE - HOME SEARCH
+   ========================= */
+
+/* La carte ne doit jamais masquer son contenu */
+.home-search-card {
+  overflow: visible;
+}
+
+/* Sur certaines largeurs md, les colonnes Bootstrap peuvent déborder */
+.home-search-card .row > [class*="col-"] {
+  min-width: 0; /* ✅ très important pour éviter le “coupé” */
+}
+
+/* Le bouton ne doit pas casser la mise en page */
+.home-search-card .btn {
+  white-space: normal;   /* ✅ autorise le retour à la ligne */
+  line-height: 1.2;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Optionnel : si tu veux garder le bouton sur 2 lignes max */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .home-search-card .btn {
+    font-size: 0.95rem;  /* ✅ réduit un peu en tablette */
+  }
+}
+
+
+
+/* =========================
+   FIX “BLOC RECHERCHE COUPÉ” (tablette)
+   Cause: .row Bootstrap => marges négatives qui débordent du card
+   ========================= */
+
+.home-search-card form.row {
+  margin-right: 0 !important;
+}
+
+
+
+/* Le bouton ne doit jamais déborder */
+.home-search-card .btn {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+
+/* =========================
+   FIX TABLETTE - HOME SEARCH (propre)
+   ========================= */
+
+/* 1) La carte ne doit pas couper le contenu */
+.home-search-card {
+  overflow: hidden;       /* empêche le débordement visuel */
+}
+
+/* 2) Empêche les colonnes de déborder (important avec flex) */
+.home-search-card .row > [class*="col-"] {
+  min-width: 0;
+}
+
+/* 3) Réduction de la taille du texte UNIQUEMENT dans ce bloc */
+.home-search-card .form-label {
+  font-size: 0.80rem;     /* un peu plus petit */
+}
+
+.home-search-card .form-control,
+.home-search-card .form-select {
+  font-size: 0.90rem;     /* texte dans input/select plus petit */
+  height: 40px;           /* réduit la hauteur (44 -> 40) */
+}
+
+/* 4) Bouton : texte plus petit + retour ligne + pas de débordement */
+.home-search-card .btn {
+  font-size: 0.90rem;
+  padding: 10px 12px;
+  white-space: normal;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* 5) Ajustement tablette uniquement (md) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .home-search-card {
+    padding: 0.85rem;     /* carte un peu moins haute */
+  }
+
+  .home-search-card .btn {
+    font-size: 0.85rem;   /* encore un peu plus petit */
+    padding: 10px 10px;
+  }
+}

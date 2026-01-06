@@ -1,0 +1,72 @@
+<header class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm">
+  <div class="container">
+
+    <!-- ✅ LOGO OFFICIEL cliquable vers l'accueil -->
+    <a
+      class="navbar-brand d-flex align-items-center"
+      href="#"
+      (click)="$event.preventDefault(); goHome()"
+    >
+      <img
+        src="img/logo-trouve-ton-artisan.png"
+        alt="Trouve ton artisan – Plateforme de mise en relation artisans particuliers"
+        class="site-logo"
+      />
+    </a>
+
+    <!-- Bouton burger (mobile) -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Afficher le menu"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu + barre de recherche -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <!-- Menu catégories -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="#" (click)="$event.preventDefault(); goCategory('batiment')">
+            Bâtiment
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" (click)="$event.preventDefault(); goCategory('services')">
+            Services
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" (click)="$event.preventDefault(); goCategory('fabrication')">
+            Fabrication
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" (click)="$event.preventDefault(); goCategory('alimentation')">
+            Alimentation
+          </a>
+        </li>
+      </ul>
+
+      <!-- Barre de recherche -->
+      <form class="d-flex mt-2 mt-lg-0" (ngSubmit)="onSearch()">
+        <input
+          type="search"
+          class="form-control me-2"
+          placeholder="Rechercher un artisan..."
+          aria-label="Rechercher un artisan"
+          [(ngModel)]="searchTerm"
+          name="searchTerm"
+        />
+        <button class="btn btn-primary" type="submit">
+          Rechercher
+        </button>
+      </form>
+    </div>
+  </div>
+</header>

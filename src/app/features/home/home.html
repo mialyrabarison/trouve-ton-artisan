@@ -1,0 +1,134 @@
+<!-- HOME WRAPPER -->
+<section class="home py-4 py-md-5">
+  <!-- SECTION HÉRO / INTRO -->
+  <div class="row align-items-center g-4">
+    <div class="col-md-7">
+      <h1 class="home-title mb-3">
+        Trouvez l’artisan idéal,<br class="d-none d-md-block" />
+        près de chez vous
+      </h1>
+
+      <p class="home-subtitle lead mb-4">
+        Trouve ton artisan réunit les artisans de la région Auvergne-Rhône-Alpes sur une plateforme
+        unique. Avec plus de 221 000 entreprises d’artisanat recensées en 2021, Comparez les profils, consultez les avis et contactez facilement l’artisan qui
+        correspond à votre projet.
+      </p>
+
+      <!-- BARRE DE RECHERCHE -->
+      <div class="home-search-card">
+        <form class="row g-2 g-md-3 align-items-end">
+          <div class="col-12 col-md-6">
+            <label for="search" class="form-label">Que recherchez-vous ?</label>
+            <input
+              id="search"
+              type="text"
+              class="form-control"
+              [(ngModel)]="searchTerm"
+              name="searchTerm"
+              placeholder="Ex : plombier, menuisier, traiteur…"
+            />
+          </div>
+
+          <div class="col-12 col-md-3">
+            <label for="categorie" class="form-label">Catégorie</label>
+            <select
+              id="categorie"
+              class="form-select"
+              [(ngModel)]="selectedCategorie"
+              name="selectedCategorie"
+            >
+              <option value="">Toutes</option>
+              <option *ngFor="let cat of categories" [value]="cat.key">
+                {{ cat.label }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-3">
+            <button type="button" class="btn btn-primary w-100" (click)="goSearch()">
+              Rechercher un artisan
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <p class="home-search-note mt-2">
+        Plus tard : cette recherche redirigera vers la page “Artisans” avec les filtres appliqués.
+      </p>
+    </div>
+
+    <div class="col-md-5 d-none d-md-block">
+      <div class="home-illustration">
+        <p class="home-illustration-title mb-2">Comment trouver mon artisan&nbsp;?</p>
+        <ol class="mb-0">
+          <li>Choisir la catégorie d’artisanat dans le menu.</li>
+          <li>Choisir un artisan.</li>
+          <li>Le contacter via le formulaire de contact.</li>
+          <li>Une réponse sera apportée sous 48h.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <hr class="home-section-sep" />
+
+  <!-- SECTION CATÉGORIES -->
+  <section class="py-3">
+    <h2 class="home-section-title h4 mb-3">Parcourir les catégories</h2>
+
+    <div class="row g-3">
+      <div class="col-6 col-md-3" *ngFor="let cat of categories">
+        <a class="category-card h-100 text-decoration-none" [routerLink]="['/categorie', cat.key]">
+          <div class="text-center">
+            <p class="category-label mb-1">{{ cat.label }}</p>
+            <p class="category-desc mb-0">Voir les artisans du {{ cat.label.toLowerCase() }}</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <p class="home-muted mt-2">
+      Plus tard : un clic sur une catégorie redirigera vers la liste des artisans filtrée.
+    </p>
+  </section>
+
+  <hr class="home-section-sep" />
+
+  <!-- SECTION ARTISANS DU MOIS -->
+  <section class="py-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="home-section-title h4 mb-0">Artisans du mois</h2>
+      <a class="home-link small" routerLink="/artisans">Voir tous les artisans</a>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4" *ngFor="let artisan of filteredArtisans">
+        <div class="artisan-card h-100">
+          <div class="card-body">
+            <p class="artisan-name mb-1">{{ artisan.name }}</p>
+            <p class="artisan-meta mb-1">{{ artisan.metier }}</p>
+            <p class="artisan-meta muted mb-2">{{ artisan.ville }}</p>
+
+            <p class="artisan-meta mb-2">
+              ⭐ {{ artisan.note }} / 5 · {{ artisan.avisCount }} avis
+            </p>
+
+            <span class="badge">
+              {{ artisan.categorie | titlecase }}
+            </span>
+          </div>
+
+          <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+            <button type="button" class="btn btn-primary w-100" (click)="goToProfile(artisan.id)">
+              Voir le profil
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12" *ngIf="filteredArtisans.length === 0">
+        <div class="home-alert">Aucun artisan ne correspond à votre recherche pour le moment.</div>
+      </div>
+    </div>
+  </section>
+</section>
